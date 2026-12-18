@@ -51,15 +51,44 @@ jobs:
           set -euo pipefail
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\r\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "$DEPLOY_PORT" -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+          if ! ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null 2>&1; then
+            echo "DEPLOY_SSH_KEY is not a valid private SSH key (expected OpenSSH/PEM contents without a passphrase)" >&2
+            exit 1
+          fi
+
+          if ! timeout 15 bash -c "exec 3<>/dev/tcp/$DEPLOY_HOST/$DEPLOY_PORT"; then
+            echo "TCP connection to DEPLOY_HOST on port $DEPLOY_PORT failed from the GitHub runner" >&2
+            exit 1
+          fi
+
+          scan_err=$(mktemp)
+          keys=""
+          for attempt in 1 2 3; do
+            keys=$(ssh-keyscan -T 10 -p "$DEPLOY_PORT" -H "$DEPLOY_HOST" 2>"$scan_err" || true)
+            if [ -n "$keys" ]; then
+              break
+            fi
+            echo "ssh-keyscan attempt $attempt failed:" >&2
+            cat "$scan_err" >&2 || true
+            sleep 3
+          done
+          rm -f "$scan_err"
+          if [ -z "$keys" ]; then
+            echo "Could not obtain the SSH host key. Check DEPLOY_HOST, DEPLOY_PORT and sshd availability." >&2
+            exit 1
+          fi
+          printf '%s\n' "$keys" >> ~/.ssh/known_hosts
+
+          ssh -o BatchMode=yes -o ConnectTimeout=15 -p "$DEPLOY_PORT" -i ~/.ssh/deploy_key \
+            "$DEPLOY_USER@$DEPLOY_HOST" "mkdir -p '$DEPLOY_PATH'"
 
       - name: Upload source to server
         run: |
           set -euo pipefail
           rsync -az --delete \
-            -e "ssh -p $DEPLOY_PORT -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            -e "ssh -p $DEPLOY_PORT -i ~/.ssh/deploy_key -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes" \
             --exclude '.git' \
             --exclude '.github' \
             --exclude 'venv' \
@@ -76,7 +105,7 @@ jobs:
       - name: Deploy on server
         run: |
           set -euo pipefail
-          ssh -p "$DEPLOY_PORT" -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+          ssh -p "$DEPLOY_PORT" -i ~/.ssh/deploy_key -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes \
             "$DEPLOY_USER@$DEPLOY_HOST" \
             "DEPLOY_PATH='$DEPLOY_PATH' CHESS_PORT='$CHESS_PORT' CHESS_BIND='$CHESS_BIND' bash -s" <<'REMOTE'
           set -euo pipefail
