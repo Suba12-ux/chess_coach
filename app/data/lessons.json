@@ -1,0 +1,152 @@
+{
+  "chapters": [
+    {
+      "id": "basics",
+      "title": {"ru": "Основы шахмат", "en": "Chess Basics"},
+      "description": {"ru": "Доска, фигуры, шах, мат, рокировка и особые ходы.", "en": "Board, pieces, check, mate, castling and special moves."},
+      "lessons": [
+        {
+          "id": "board-coordinates",
+          "title": {"ru": "Доска и координаты", "en": "Board and coordinates"},
+          "description": {"ru": "Запомните вертикали a–h и горизонтали 1–8, а также первый ход пешкой.", "en": "Learn files a–h and ranks 1–8, and make your first pawn move."},
+          "steps": [
+            {"kind": "read", "text": {"ru": "Доска состоит из 64 клеток. Вертикали обозначаются буквами a–h слева направо со стороны белых, горизонтали — цифрами 1–8 снизу вверх. Угловая клетка слева внизу для белых — a1, справа вверху — h8.", "en": "The board has 64 squares. Files are letters a–h from White's left, ranks are numbers 1–8 from bottom to top. For White the bottom-left square is a1 and the top-right is h8."}, "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"},
+            {"kind": "quiz", "text": {"ru": "Как называется клетка в левом нижнем углу со стороны белых?", "en": "What is the bottom-left square from White's side called?"}, "options": [{"id": "a", "text": {"ru": "a1", "en": "a1"}}, {"id": "b", "text": {"ru": "h1", "en": "h1"}}, {"id": "c", "text": {"ru": "a8", "en": "a8"}}], "correct": "a", "explanation": {"ru": "Верно: вертикаль a и первая горизонталь дают клетку a1.", "en": "Correct: file a and rank 1 give the a1 square."}},
+            {"kind": "move", "text": {"ru": "Сделайте первый ход пешкой из e2 на e4 — захват центра двумя клетками.", "en": "Make the first move with the e2 pawn to e4 — a two-square central advance."}, "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "uci": "e2e4", "hint": {"ru": "Нажмите на пешку e2 и перетащите её на e4.", "en": "Click the e2 pawn and move it to e4."}, "success": {"ru": "Отлично! Пешка e4 контролирует d5 и f5.", "en": "Great! The e4 pawn controls d5 and f5."}}
+          ]
+        },
+        {
+          "id": "piece-moves",
+          "title": {"ru": "Как ходят фигуры", "en": "How pieces move"},
+          "description": {"ru": "Конь ходит буквой «Г», слон — по диагонали.", "en": "The knight jumps in an L-shape, the bishop moves diagonally."},
+          "steps": [
+            {"kind": "read", "text": {"ru": "Ладья ходит по вертикали и горизонтали, слон — по диагонали, ферзь объединяет их возможности. Конь ходит буквой «Г» и перепрыгивает фигуры. Король делает один шаг в любую сторону. Пешки идут вперёд, а бьют по диагонали.", "en": "Rooks move on files and ranks, bishops diagonally, the queen combines both. Knights jump in an L-shape over pieces. The king moves one square. Pawns advance forward and capture diagonally."}, "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"},
+            {"kind": "move", "text": {"ru": "Развейте коня с g1 на f3.", "en": "Develop the knight from g1 to f3."}, "fen": "4k3/8/8/8/8/8/8/4K1N1 w - - 0 1", "uci": "g1f3", "hint": {"ru": "Конь ходит на две клетки вперёд и одну в сторону.", "en": "A knight moves two squares forward and one to the side."}, "success": {"ru": "Конь на f3 контролирует d4, e5, g5 и h4.", "en": "The f3 knight controls d4, e5, g5 and h4."}},
+            {"kind": "move", "text": {"ru": "Развейте слона с c1 на g5 по диагонали.", "en": "Develop the bishop from c1 to g5 along the diagonal."}, "fen": "4k3/8/8/8/8/8/8/2B1K3 w - - 0 1", "uci": "c1g5", "hint": {"ru": "Диагональ c1–g5 проходит через d2, e3 и f4.", "en": "The c1–g5 diagonal goes through d2, e3 and f4."}, "success": {"ru": "Слон на g5 активен и нацелен на тёмные поля.", "en": "The g5 bishop is active and eyes dark squares."}}
+          ]
+        },
+        {
+          "id": "check-and-mate",
+          "title": {"ru": "Шах, мат и пат", "en": "Check, mate and stalemate"},
+          "description": {"ru": "Научитесь отличать шах, мат и пат.", "en": "Learn to tell check, checkmate and stalemate apart."},
+          "steps": [
+            {"kind": "read", "text": {"ru": "Шах — нападение на короля. От него нужно уйти, закрыться или сбить атакующую фигуру. Если ходов нет, а шаха нет — это пат (ничья). Если ходов нет и король под шахом — это мат, партия окончена.", "en": "Check is an attack on the king. You must move it, block or capture the attacker. If there are no moves and no check, it is stalemate (a draw). If there are no moves and the king is in check, it is checkmate and the game is over."}, "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1"},
+            {"kind": "move", "text": {"ru": "Поставьте мат ладьёй в один ход.", "en": "Deliver mate with the rook in one move."}, "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1", "uci": "a1a8", "hint": {"ru": "Ладья идёт на восьмую горизонталь.", "en": "Move the rook to the eighth rank."}, "success": {"ru": "Ra8#! Чёрный король заперт своими пешками.", "en": "Ra8#! Black's king is boxed in by its own pawns."}},
+            {"kind": "quiz", "text": {"ru": "Что означает ситуация, когда у игрока нет легальных ходов, но его король не под шахом?", "en": "What is it called when a player has no legal moves but the king is not in check?"}, "options": [{"id": "a", "text": {"ru": "Мат", "en": "Checkmate"}}, {"id": "b", "text": {"ru": "Пат", "en": "Stalemate"}}, {"id": "c", "text": {"ru": "Шах", "en": "Check"}}], "correct": "b", "explanation": {"ru": "Пат — ничья, даже если у соперника огромный материальный перевес.", "en": "Stalemate is a draw even with a huge material advantage."}}
+          ]
+        },
+        {
+          "id": "castling",
+          "title": {"ru": "Рокировка", "en": "Castling"},
+          "description": {"ru": "Спрячьте короля и активизируйте ладью одним ходом.", "en": "Hide your king and activate a rook in one move."},
+          "steps": [
+            {"kind": "read", "text": {"ru": "Рокировка — единственный ход двумя фигурами. Король сдвигается на две клетки к ладье, а ладья перепрыгивает через него. Нельзя рокироваться под шах, через атакованное поле и если король или ладья уже ходили.", "en": "Castling moves two pieces at once. The king moves two squares toward a rook, and the rook jumps over it. You cannot castle out of, through or into check, or if the king or rook has already moved."}, "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1"},
+            {"kind": "move", "text": {"ru": "Сделайте короткую рокировку белыми.", "en": "Castle kingside as White."}, "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1", "uci": "e1g1", "hint": {"ru": "Передвиньте короля с e1 на g1.", "en": "Move the king from e1 to g1."}, "success": {"ru": "Король в безопасности на g1, ладья вышла на f1.", "en": "The king is safe on g1 and the rook is active on f1."}},
+            {"kind": "quiz", "text": {"ru": "Можно ли рокироваться, если король сейчас под шахом?", "en": "Can you castle while your king is in check?"}, "options": [{"id": "a", "text": {"ru": "Да", "en": "Yes"}}, {"id": "b", "text": {"ru": "Нет", "en": "No"}}], "correct": "b", "explanation": {"ru": "Нельзя рокироваться из-под шаха, через атакованное поле или в шах.", "en": "You cannot castle out of, through or into check."}}
+          ]
+        },
+        {
+          "id": "special-moves",
+          "title": {"ru": "Взятие на проходе и превращение", "en": "En passant and promotion"},
+          "description": {"ru": "Два особых правила, которые должен знать каждый шахматист.", "en": "Two special rules every chess player should know."},
+          "steps": [
+            {"kind": "read", "text": {"ru": "Если пешка соперника с начальной позиции проходит на две клетки рядом с вашей пешкой на пятой горизонтали, вы можете взять её на проходе следующим ходом. Дойдя до последней горизонтали, пешка превращается в ферзя, ладью, слона или коня.", "en": "If an enemy pawn moves two squares from its starting rank to land next to your pawn on the fifth rank, you may capture it en passant on the very next move. On reaching the last rank, a pawn promotes to a queen, rook, bishop or knight."}, "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2"},
+            {"kind": "move", "text": {"ru": "Возьмите пешку d5 на проходе.", "en": "Capture the d5 pawn en passant."}, "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2", "uci": "e5d6", "hint": {"ru": "Пешка e5 бьёт на d6, как будто чёрная пешка там остановилась.", "en": "The e5 pawn captures on d6 as if the black pawn had stopped there."}, "success": {"ru": "Верно! Взятие на проходе возможно только сразу.", "en": "Correct! En passant must be played immediately."}},
+            {"kind": "move", "text": {"ru": "Проведите пешку в ферзи.", "en": "Promote the pawn to a queen."}, "fen": "7k/P7/8/8/8/8/8/6K1 w - - 0 1", "uci": "a7a8q", "hint": {"ru": "Пешка a7 идёт на a8 с превращением в ферзя.", "en": "Move the a7 pawn to a8 and promote to a queen."}, "success": {"ru": "a8=Q+! Пешка стала ферзём с шахом.", "en": "a8=Q+! The pawn became a queen with check."}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tactics",
+      "title": {"ru": "Тактика", "en": "Tactics"},
+      "description": {"ru": "Вилки, связки и открытые шахи.", "en": "Forks, pins and discovered checks."},
+      "lessons": [
+        {
+          "id": "fork",
+          "title": {"ru": "Вилка", "en": "The Fork"},
+          "description": {"ru": "Один ход — две мишени.", "en": "One move, two targets."},
+          "steps": [
+            {"kind": "read", "text": {"ru": "Вилка — ход фигурой, после которого она одновременно нападает на две фигуры или фигуру и важное поле. Особенно сильна вилка с шахом: соперник обязан ответить на шах и теряет вторую мишень.", "en": "A fork is a move that attacks two pieces or a piece and an important square at once. A fork with check is especially strong: the opponent must answer the check and loses the other target."}, "fen": "2r3k1/5ppp/8/5N2/8/8/5PPP/6K1 w - - 0 1"},
+            {"kind": "move", "text": {"ru": "Найдите вилку конём с шахом.", "en": "Find the knight fork with check."}, "fen": "2r3k1/5ppp/8/5N2/8/8/5PPP/6K1 w - - 0 1", "uci": "f5e7", "hint": {"ru": "Конь с f5 может напасть на короля g8 и ладью c8.", "en": "The f5 knight can hit the g8 king and the c8 rook."}, "success": {"ru": "Ne7+! После ответа короля конь заберёт ладью c8.", "en": "Ne7+! After the king moves, the knight takes the c8 rook."}},
+            {"kind": "quiz", "text": {"ru": "Почему вилка с шахом сильнее обычной?", "en": "Why is a fork with check stronger than an ordinary one?"}, "options": [{"id": "a", "text": {"ru": "Соперник обязан сначала ответить на шах", "en": "The opponent must answer the check first"}}, {"id": "b", "text": {"ru": "Она всегда заканчивает партию матом", "en": "It always checkmates"}}], "correct": "a", "explanation": {"ru": "Шах вынуждает ответ, поэтому спасти обе атакованные фигуры невозможно.", "en": "Check forces a reply, so both attacked pieces cannot be saved."}}
+          ]
+        },
+        {
+          "id": "pin",
+          "title": {"ru": "Связка", "en": "The Pin"},
+          "description": {"ru": "Пригвоздите фигуру к королю или более ценному объекту.", "en": "Freeze a piece against the king or a more valuable target."},
+          "steps": [
+            {"kind": "read", "text": {"ru": "Связка — нападение на фигуру, которая не может уйти, потому что за ней находится король или более ценная фигура. Абсолютная связка по королю делает ходы связанной фигуры запрещёнными.", "en": "A pin attacks a piece that cannot move because the king or a more valuable piece stands behind it. An absolute pin to the king makes moves by the pinned piece illegal."}, "fen": "4k3/4nppp/8/8/1B6/8/5PPP/4R1K1 w - - 0 1"},
+            {"kind": "move", "text": {"ru": "Выиграйте связанного коня.", "en": "Win the pinned knight."}, "fen": "4k3/4nppp/8/8/1B6/8/5PPP/4R1K1 w - - 0 1", "uci": "e1e7", "hint": {"ru": "Ладья e1 может взять коня e7, которого защищает слон b4.", "en": "The e1 rook can take the e7 knight, which is defended by the b4 bishop."}, "success": {"ru": "Rxe7+! Конь связан, а слон b4 не даёт королю забрать ладью.", "en": "Rxe7+! The knight was pinned and the b4 bishop stops the king from taking the rook."}},
+            {"kind": "quiz", "text": {"ru": "Чем абсолютная связка отличается от относительной?", "en": "What distinguishes an absolute pin from a relative one?"}, "options": [{"id": "a", "text": {"ru": "При абсолютной связке фигура не может ходить, чтобы не подставить короля", "en": "With an absolute pin the piece cannot legally move because the king would be exposed"}}, {"id": "b", "text": {"ru": "Абсолютная связка действует только на пешки", "en": "An absolute pin only works on pawns"}}], "correct": "a", "explanation": {"ru": "При относительной связке фигура ходить может, но это будет невыгодно материально.", "en": "With a relative pin the piece may move, but doing so loses material."}}
+          ]
+        },
+        {
+          "id": "discovered-check",
+          "title": {"ru": "Открытый шах", "en": "Discovered Check"},
+          "description": {"ru": "Уведите фигуру с линии атаки — шах откроет другая фигура.", "en": "Move a piece off the line so another piece gives check."},
+          "steps": [
+            {"kind": "read", "text": {"ru": "Открытый шах возникает, когда вы уводите свою фигуру, освобождая линию для другой фигуры, которая начинает атаковать короля. Если при этом уводимая фигура тоже даёт шах, это двойной шах — от него можно спастись только ходом короля.", "en": "A discovered check happens when you move a piece off a line, uncovering another piece's attack on the king. If the moving piece also gives check, it is a double check — only a king move can answer it."}, "fen": "4k3/5ppp/8/8/4B3/8/5PPP/4R1K1 w - - 0 1"},
+            {"kind": "move", "text": {"ru": "Освободите линию ладьи e1: сделайте ход слоном с открытием шаха.", "en": "Open the e1 rook's line: move the bishop to discover check."}, "fen": "4k3/5ppp/8/8/4B3/8/5PPP/4R1K1 w - - 0 1", "uci": "e4c6", "hint": {"ru": "Слон с e4 может пойти на c6 по диагонали.", "en": "The e4 bishop can move to c6 along the diagonal."}, "success": {"ru": "Bc6+! Слон ушёл с вертикали e и открыл шах ладье.", "en": "Bc6+! The bishop left the e-file and uncovered the rook's check."}},
+            {"kind": "quiz", "text": {"ru": "Как можно ответить на двойной шах?", "en": "How can you respond to a double check?"}, "options": [{"id": "a", "text": {"ru": "Только ходом короля", "en": "Only by moving the king"}}, {"id": "b", "text": {"ru": "Закрыться пешкой", "en": "Block with a pawn"}}, {"id": "c", "text": {"ru": "Сбить любую атакующую фигуру", "en": "Capture either attacker"}}], "correct": "a", "explanation": {"ru": "При двойном шахе одновременно атакуют две фигуры, поэтому спасает только ход короля.", "en": "With double check, two pieces attack at once, so only a king move works."}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endgames",
+      "title": {"ru": "Эндшпили", "en": "Endgames"},
+      "description": {"ru": "Базовые маты и проведение пешки.", "en": "Basic mates and pawn promotion."},
+      "lessons": [
+        {
+          "id": "queen-king-mate",
+          "title": {"ru": "Мат ферзём и королём", "en": "Queen and King Mate"},
+          "description": {"ru": "Оттесните короля к краю и поставьте мат под защитой своего короля.", "en": "Drive the king to the edge and mate with your king's support."},
+          "steps": [
+            {"kind": "read", "text": {"ru": "Ферзь отсекает пространство, а ваш король отбирает поля у короля соперника. Важно не ставить ферзя рядом без защиты: его легко потерять. Мат нужно ставить при поддержке короля.", "en": "The queen cuts off space while your king takes squares away from the enemy king. Do not place the queen next to the king unprotected, or it will be captured. Mate must be delivered with the king's support."}, "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1"},
+            {"kind": "move", "text": {"ru": "Поставьте мат в один ход.", "en": "Deliver mate in one."}, "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1", "uci": "g6g7", "hint": {"ru": "Ферзь идёт на g7 под защиту короля f6.", "en": "The queen moves to g7, protected by the f6 king."}, "success": {"ru": "Qg7#! Король f6 защищает ферзя, отступать некуда.", "en": "Qg7#! The f6 king protects the queen and there is no escape."}},
+            {"kind": "quiz", "text": {"ru": "Где безопасно ставить ферзя рядом с одиноким королём соперника?", "en": "Where is it safe to place the queen near the lone enemy king?"}, "options": [{"id": "a", "text": {"ru": "На клетке, защищённой своим королём", "en": "On a square protected by your king"}}, {"id": "b", "text": {"ru": "На любой соседней клетке", "en": "On any adjacent square"}}], "correct": "a", "explanation": {"ru": "Незащищённый ферзь рядом с королём будет сразу взят.", "en": "An unprotected queen next to the king is captured immediately."}}
+          ]
+        },
+        {
+          "id": "pawn-promotion",
+          "title": {"ru": "Проведение пешки", "en": "Pawn Promotion"},
+          "description": {"ru": "Король должен поддерживать пешку на пути в ферзи.", "en": "The king must escort the pawn to promotion."},
+          "steps": [
+            {"kind": "read", "text": {"ru": "Пешка сильна, когда король идёт впереди или рядом и защищает поля продвижения. Помните о правиле квадрата и о возможности превратить пешку с шахом.", "en": "A pawn is strong when the king escorts it and protects the promotion squares. Remember the rule of the square and look for promotion with check."}, "fen": "8/5KPk/8/8/8/8/8/8 w - - 0 1"},
+            {"kind": "move", "text": {"ru": "Проведите пешку в ферзи с шахом.", "en": "Promote the pawn with check."}, "fen": "8/5KPk/8/8/8/8/8/8 w - - 0 1", "uci": "g7g8q", "hint": {"ru": "Пешка g7 превращается на g8 — это поле защищает король f7.", "en": "The g7 pawn promotes on g8, protected by the f7 king."}, "success": {"ru": "g8=Q+! Пешка стала ферзём с шахом.", "en": "g8=Q+! The pawn promoted to a queen with check."}},
+            {"kind": "quiz", "text": {"ru": "Зачем королю идти рядом с проходной пешкой?", "en": "Why should the king stay near a passed pawn?"}, "options": [{"id": "a", "text": {"ru": "Чтобы защищать поля продвижения и пешку", "en": "To protect the promotion squares and the pawn"}}, {"id": "b", "text": {"ru": "Чтобы пешка могла ходить назад", "en": "So the pawn can move backwards"}}, {"id": "c", "text": {"ru": "Чтобы объявить пат", "en": "To force stalemate"}}], "correct": "a", "explanation": {"ru": "Без поддержки короля пешку часто останавливает один неприятельский король.", "en": "Without the king's support, the enemy king alone often stops the pawn."}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strategy",
+      "title": {"ru": "Стратегия дебюта", "en": "Opening Strategy"},
+      "description": {"ru": "Центр, развитие и безопасность короля.", "en": "Centre, development and king safety."},
+      "lessons": [
+        {
+          "id": "development",
+          "title": {"ru": "Развитие фигур", "en": "Piece Development"},
+          "description": {"ru": "Выводите лёгкие фигуры и не задерживайте рокировку.", "en": "Develop minor pieces and castle early."},
+          "steps": [
+            {"kind": "read", "text": {"ru": "В начале партии стремитесь к трём вещам: занять или контролировать центр, развить коней и слонов, рокироваться. Не выводите ферзя слишком рано и не делайте несколько ходов одной фигурой без причины.", "en": "In the opening aim for three things: occupy or control the centre, develop knights and bishops, and castle. Do not bring the queen out too early or move the same piece repeatedly without reason."}, "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"},
+            {"kind": "move", "text": {"ru": "Развейте коня на f3 — типичный ход после e2–e4.", "en": "Develop the knight to f3, a typical move after e2–e4."}, "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 2 2", "uci": "g1f3", "hint": {"ru": "Конь g1 идёт на f3 и атакует пешку e5.", "en": "The g1 knight goes to f3 and attacks the e5 pawn."}, "success": {"ru": "Отлично! Конь развит и борется за центр.", "en": "Great! The knight is developed and fights for the centre."}},
+            {"kind": "quiz", "text": {"ru": "Какой ход лучше всего соответствует принципам дебюта?", "en": "Which move best follows opening principles?"}, "options": [{"id": "a", "text": {"ru": "Вывести ферзя на второй ход", "en": "Bring the queen out on move two"}}, {"id": "b", "text": {"ru": "Развить коня и подготовить рокировку", "en": "Develop a knight and prepare to castle"}}, {"id": "c", "text": {"ru": "Сделать несколько ходов одной пешкой", "en": "Move the same pawn several times"}}], "correct": "b", "explanation": {"ru": "Развитие и безопасность короля важнее ранних вылазок ферзём.", "en": "Development and king safety matter more than early queen adventures."}}
+          ]
+        },
+        {
+          "id": "opening-principles",
+          "title": {"ru": "Принципы дебюта", "en": "Opening Principles"},
+          "description": {"ru": "Соберите вместе центр, развитие и давление на слабые поля.", "en": "Combine the centre, development and pressure on weak squares."},
+          "steps": [
+            {"kind": "read", "text": {"ru": "Хороший дебютный план прост: займите центр пешками, выведите фигуры на активные поля, уберите короля в безопасность и только потом начинайте конкретные операции. Итальянская партия — отличный пример быстрого развития.", "en": "A good opening plan is simple: occupy the centre with pawns, develop pieces to active squares, tuck the king away, and only then start concrete operations. The Italian Game is a fine example of rapid development."}, "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 4 3"},
+            {"kind": "move", "text": {"ru": "Сыграйте Bc4 — слон нацеливается на слабое поле f7.", "en": "Play Bc4 — the bishop eyes the weak f7 square."}, "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 4 3", "uci": "f1c4", "hint": {"ru": "Слон f1 идёт по диагонали через e2 и d3 на c4.", "en": "The f1 bishop travels via e2 and d3 to c4."}, "success": {"ru": "Bc4! Итальянская партия: развитие с темпом и давление на f7.", "en": "Bc4! The Italian Game: development with tempo and pressure on f7."}},
+            {"kind": "quiz", "text": {"ru": "Что означает хорошее развитие фигур?", "en": "What does good development mean?"}, "options": [{"id": "a", "text": {"ru": "Выводить фигуры на активные поля, не теряя темпы", "en": "Bringing pieces to active squares without losing tempi"}}, {"id": "b", "text": {"ru": "Ходить только одной фигурой", "en": "Moving only one piece"}}], "correct": "a", "explanation": {"ru": "Каждая фигура должна вступить в игру и помогать контролю центра и безопасности короля.", "en": "Every piece should enter the game and support central control and king safety."}}
+          ]
+        }
+      ]
+    }
+  ]
+}

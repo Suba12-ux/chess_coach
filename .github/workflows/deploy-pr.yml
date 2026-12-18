@@ -1,0 +1,101 @@
+name: Deploy PR
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: deploy-preview
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
+
+  deploy:
+    name: Deploy to server
+    needs: ci
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment: preview
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH || '/opt/chess' }}
+      CHESS_PORT: ${{ secrets.CHESS_PORT || '8000' }}
+      CHESS_BIND: ${{ secrets.CHESS_BIND || '127.0.0.1' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Validate required secrets
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_HOST:?Secret DEPLOY_HOST is required}"
+          : "${DEPLOY_USER:?Secret DEPLOY_USER is required}"
+          : "${DEPLOY_SSH_KEY:?Secret DEPLOY_SSH_KEY is required}"
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$DEPLOY_PORT" -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+
+      - name: Upload source to server
+        run: |
+          set -euo pipefail
+          rsync -az --delete \
+            -e "ssh -p $DEPLOY_PORT -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'venv' \
+            --exclude 'node_modules' \
+            --exclude 'frontend/node_modules' \
+            --exclude 'frontend/dist' \
+            --exclude 'data' \
+            --exclude '.env' \
+            --exclude '.tmp_pw' \
+            --exclude '.pytest_cache' \
+            --exclude '__pycache__' \
+            ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
+
+      - name: Deploy on server
+        run: |
+          set -euo pipefail
+          ssh -p "$DEPLOY_PORT" -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "DEPLOY_PATH='$DEPLOY_PATH' CHESS_PORT='$CHESS_PORT' CHESS_BIND='$CHESS_BIND' bash -s" <<'REMOTE'
+          set -euo pipefail
+          cd "$DEPLOY_PATH"
+          export CHESS_PORT CHESS_BIND
+          docker compose -f docker-compose.yml up -d --build --remove-orphans
+          ok=0
+          for _ in $(seq 1 30); do
+            if curl -fsS "http://127.0.0.1:${CHESS_PORT}/api/health" >/dev/null 2>&1; then
+              ok=1
+              break
+            fi
+            sleep 2
+          done
+          docker compose -f docker-compose.yml ps
+          if [ "$ok" != "1" ]; then
+            echo "Health check failed on port ${CHESS_PORT}" >&2
+            docker compose -f docker-compose.yml logs --tail=80 chess tts || true
+            exit 1
+          fi
+          echo "Deployed PR #${{ github.event.pull_request.number }} (${GITHUB_SHA:-${{ github.sha }}}) on port ${CHESS_PORT}"
+          REMOTE

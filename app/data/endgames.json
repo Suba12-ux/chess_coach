@@ -1,0 +1,72 @@
+[
+  {
+    "id": "kq-vs-k",
+    "title": {"ru": "Ферзь против короля", "en": "Queen vs King"},
+    "description": {"ru": "Оттесните одинокого короля к краю и поставьте мат при поддержке своего короля.", "en": "Drive the lone king to the edge and mate with your king's support."},
+    "fen": "8/8/8/4k3/8/8/8/4K2Q w - - 0 1",
+    "player_color": "white",
+    "goal": "checkmate",
+    "max_moves": 50,
+    "hint": {"ru": "Сначала ограничьте короля ферзём, затем подведите своего короля.", "en": "First restrict the king with your queen, then bring your king closer."}
+  },
+  {
+    "id": "kr-vs-k",
+    "title": {"ru": "Ладья против короля", "en": "Rook vs King"},
+    "description": {"ru": "Ладья отсекает горизонтали и вертикали, король помогает поставить мат.", "en": "The rook cuts off lines while your king helps deliver mate."},
+    "fen": "8/8/8/4k3/8/8/8/4K2R w - - 0 1",
+    "player_color": "white",
+    "goal": "checkmate",
+    "max_moves": 60,
+    "hint": {"ru": "Не подставляйте ладью: держите дистанцию и приближайте короля.", "en": "Keep the rook safe at a distance and bring your king closer."}
+  },
+  {
+    "id": "kbb-vs-k",
+    "title": {"ru": "Два слона против короля", "en": "Two Bishops vs King"},
+    "description": {"ru": "Два слона образуют барьер и оттесняют короля в угол цвета слона.", "en": "Two bishops form a barrier and drive the king into a bishop-coloured corner."},
+    "fen": "8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1",
+    "player_color": "white",
+    "goal": "checkmate",
+    "max_moves": 80,
+    "hint": {"ru": "Ставьте слонов рядом на одной диагонали/горизонтали, чтобы отрезать короля.", "en": "Place the bishops side by side to cut the king off."}
+  },
+  {
+    "id": "kp-vs-k",
+    "title": {"ru": "Король и пешка против короля", "en": "King and Pawn vs King"},
+    "description": {"ru": "Проведите пешку в ферзи, используя короля как опору.", "en": "Promote the pawn using your king as a shield."},
+    "fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
+    "player_color": "white",
+    "goal": "promote",
+    "max_moves": 30,
+    "hint": {"ru": "Держите короля впереди пешки и не отдавайте оппозицию.", "en": "Keep your king ahead of the pawn and maintain opposition."}
+  },
+  {
+    "id": "lucena",
+    "title": {"ru": "Позиция Лусены", "en": "Lucena Position"},
+    "description": {"ru": "Классическая позиция с ладьёй и пешкой на седьмой горизонтали: постройте «мост» и проведите пешку.", "en": "Classic rook-and-pawn-on-seventh position: build a bridge and promote."},
+    "fen": "8/k1P5/3K4/8/8/8/1r6/3R4 w - - 0 1",
+    "player_color": "white",
+    "goal": "promote",
+    "max_moves": 30,
+    "hint": {"ru": "Отрежьте ладью соперника королём и освободите путь пешке.", "en": "Cut off the enemy rook with your king and clear the pawn's path."}
+  },
+  {
+    "id": "q-vs-p",
+    "title": {"ru": "Ферзь против пешки", "en": "Queen vs Pawn"},
+    "description": {"ru": "Остановите проходную пешку и выиграйте партию.", "en": "Stop the passed pawn and win the game."},
+    "fen": "6k1/8/8/8/8/8/1p6/3Q2K1 w - - 0 1",
+    "player_color": "white",
+    "goal": "win",
+    "max_moves": 40,
+    "hint": {"ru": "Ферзь может встать перед пешкой, а затем забрать её.", "en": "The queen can block the pawn and later capture it."}
+  },
+  {
+    "id": "two-pawns",
+    "title": {"ru": "Две проходные пешки", "en": "Two Passed Pawns"},
+    "description": {"ru": "Поддержите пешечную пару королём и проведите одну из пешек.", "en": "Support your pawn pair with the king and promote one of them."},
+    "fen": "8/4k3/8/3PP3/4K3/8/8/8 w - - 0 1",
+    "player_color": "white",
+    "goal": "promote",
+    "max_moves": 30,
+    "hint": {"ru": "Продвигайте пешки вместе с королём, не позволяя сопернику забирать их по одной.", "en": "Advance the pawns together with the king so they cannot be captured one by one."}
+  }
+]

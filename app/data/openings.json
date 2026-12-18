@@ -1,0 +1,380 @@
+[
+  {
+    "id": "italian-game",
+    "name": {"ru": "Итальянская партия", "en": "Italian Game"},
+    "eco": "C50",
+    "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4"],
+    "description": {
+      "ru": "Классическое открытое начало: белые быстро развивают лёгкие фигуры и нацеливают слона на слабый пункт f7.",
+      "en": "A classical open game: White develops minor pieces quickly and aims the bishop at the weak f7 square."
+    },
+    "ideas": {
+      "ru": ["Захватить центр пешками e4 и d4", "Развить коней и рокироваться в короткую сторону", "Давить на f7 и готовить d4"],
+      "en": ["Claim the centre with e4 and d4 pawns", "Develop knights and castle kingside", "Pressure f7 and prepare d4"]
+    },
+    "traps": {
+      "ru": "После 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6? 4.Ng5! белые нацеливаются на f7; неосторожное 4...d5? ведёт к «жареной печени».",
+      "en": "After 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6? 4.Ng5! targets f7; careless 4...d5? walks into the Fried Liver Attack."
+    }
+  },
+  {
+    "id": "ruy-lopez",
+    "name": {"ru": "Испанская партия", "en": "Ruy Lopez"},
+    "eco": "C60",
+    "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5"],
+    "description": {
+      "ru": "Одно из самых богатых начал: белые оказывают давление на коня c6, защищающего пешку e5 и центр.",
+      "en": "One of the richest openings: White pressures the c6 knight that defends the e5 pawn and the centre."
+    },
+    "ideas": {
+      "ru": ["Выиграть время на развитие после ...a6 и ...b5", "Бороться за пункт e5 и готовить c3–d4", "Следить за напряжением в центре"],
+      "en": ["Gain tempi after ...a6 and ...b5", "Fight for e5 and prepare c3–d4", "Watch the central tension"]
+    },
+    "traps": {
+      "ru": "Захват пешки 3...Nxe4? неточен после 4.Nxe5 — у белых сильная инициатива в центре.",
+      "en": "Grabbing the pawn with 3...Nxe4? is dubious after 4.Nxe5 — White gets strong central initiative."
+    }
+  },
+  {
+    "id": "sicilian-defense",
+    "name": {"ru": "Сицилианская защита", "en": "Sicilian Defense"},
+    "eco": "B20",
+    "moves": ["e4", "c5"],
+    "description": {
+      "ru": "Самая популярная асимметричная защита на 1.e4: чёрные уступают центр, но получают контригру на ферзевом фланге.",
+      "en": "The most popular asymmetric answer to 1.e4: Black concedes the centre but gets queenside counterplay."
+    },
+    "ideas": {
+      "ru": ["Разменять пешку d на c, если белые играют d4", "Играть ...d6 и ...Nf6, развивая фигуры", "Использовать полуоткрытую линию c"],
+      "en": ["Trade the d-pawn for c if White plays d4", "Develop with ...d6 and ...Nf6", "Use the half-open c-file"]
+    },
+    "traps": {
+      "ru": "В варианте дракона чёрным опасно медлить с ...d5 или ...b5 — белые могут начать пешечный шторм на королевском фланге.",
+      "en": "In Dragon structures Black must time ...d5 or ...b5 carefully — White may launch a kingside pawn storm."
+    }
+  },
+  {
+    "id": "french-defense",
+    "name": {"ru": "Французская защита", "en": "French Defense"},
+    "eco": "C00",
+    "moves": ["e4", "e6"],
+    "description": {
+      "ru": "Крепкая защита с пешечной цепью: чёрные готовят подрыв ...d5 по центру.",
+      "en": "A solid defence with a pawn chain: Black prepares the central break ...d5."
+    },
+    "ideas": {
+      "ru": ["Поставить пешки на d5 и e6", "Подорвать центр белых ходом ...c5", "Решить проблему «плохого» слона c8"],
+      "en": ["Build the d5–e6 pawn chain", "Challenge the centre with ...c5", "Solve the c8 bishop problem"]
+    },
+    "traps": {
+      "ru": "Пешка e4 часто становится мишенью: если белые не защищают центр, чёрные выигрывают темпы ходами ...c5 и ...Qb6.",
+      "en": "The e4 pawn is often a target: if White neglects the centre, Black gains tempi with ...c5 and ...Qb6."
+    }
+  },
+  {
+    "id": "caro-kann",
+    "name": {"ru": "Защита Каро-Канн", "en": "Caro-Kann Defense"},
+    "eco": "B10",
+    "moves": ["e4", "c6"],
+    "description": {
+      "ru": "Надёжная защита: чёрные поддерживают ...d5 пешкой c6 и сохраняют хорошую структуру.",
+      "en": "A reliable defence: Black supports ...d5 with the c6 pawn and keeps a healthy structure."
+    },
+    "ideas": {
+      "ru": ["Подготовить ...d5 и разменять центральные пешки", "Развить слона c8 до выхода ...e6", "Играть на прочной позиционной основе"],
+      "en": ["Prepare ...d5 and challenge the centre", "Develop the c8 bishop before ...e6", "Play for a solid positional game"]
+    },
+    "traps": {
+      "ru": "После 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 не меняйте слона без нужды — он активен вне пешечной цепи.",
+      "en": "After 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 do not trade the bishop lightly — it is active outside the pawn chain."
+    }
+  },
+  {
+    "id": "scandinavian-defense",
+    "name": {"ru": "Скандинавская защита", "en": "Scandinavian Defense"},
+    "eco": "B01",
+    "moves": ["e4", "d5"],
+    "description": {
+      "ru": "Немедленный удар по центру: чёрные разменивают пешку d5 на e4, но выводят ферзя рано.",
+      "en": "An immediate central strike: Black trades d5 for e4 but brings the queen out early."
+    },
+    "ideas": {
+      "ru": ["Разменять центральные пешки и развиться без слабостей", "Увести ферзя в безопасное место", "Начать давление на пешку d4"],
+      "en": ["Trade central pawns and develop cleanly", "Move the queen to a safe square", "Pressure the d4 pawn"]
+    },
+    "traps": {
+      "ru": "После 1.e4 d5 2.exd5 Qxd5 3.Nc3 белые выигрывают темп атакой на ферзя; не позволяйте развитию отстать.",
+      "en": "After 1.e4 d5 2.exd5 Qxd5 3.Nc3 White gains a tempo by attacking the queen; do not fall behind in development."
+    }
+  },
+  {
+    "id": "pirc-defense",
+    "name": {"ru": "Защита Пирца — Уфимцева", "en": "Pirc Defense"},
+    "eco": "B07",
+    "moves": ["e4", "d6", "d4", "Nf6", "Nc3", "g6"],
+    "description": {
+      "ru": "Гипермодернистская защита: чёрные позволяют белым занять центр, а затем атакуют его фигурами и пешками.",
+      "en": "A hypermodern defence: Black lets White occupy the centre, then attacks it with pieces and pawns."
+    },
+    "ideas": {
+      "ru": ["Развить слона на g7 и оказать давление на d4", "Подорвать центр ходами ...c5 или ...e5", "Не отставать в развитии"],
+      "en": ["Fianchetto the bishop on g7 to hit d4", "Undermine the centre with ...c5 or ...e5", "Keep development complete"]
+    },
+    "traps": {
+      "ru": "Если белые строят широкий центр, промедление с ...c5 или ...e5 может позволить им получить опасное пространство.",
+      "en": "If White builds a broad centre, delaying ...c5 or ...e5 may grant dangerous space."
+    }
+  },
+  {
+    "id": "alekhine-defense",
+    "name": {"ru": "Защита Алехина", "en": "Alekhine's Defense"},
+    "eco": "B02",
+    "moves": ["e4", "Nf6"],
+    "description": {
+      "ru": "Провокационная защита: чёрные вызывают белые пешки вперёд, чтобы затем атаковать их.",
+      "en": "A provocative defence: Black invites White's pawns forward in order to attack them later."
+    },
+    "ideas": {
+      "ru": ["Заставить пешки белых продвинуться и стать мишенями", "Развивать фигуры с темпом на пешки", "Использовать уязвимость растянутого центра"],
+      "en": ["Provoke advanced pawns as targets", "Develop with tempo against the pawns", "Exploit the overextended centre"]
+    },
+    "traps": {
+      "ru": "После 1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.c4 Nb6 5.exd6! белые получают приятную игру; точный порядок ходов важен.",
+      "en": "After 1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.c4 Nb6 5.exd6! White gets pleasant play; move order matters."
+    }
+  },
+  {
+    "id": "kings-gambit",
+    "name": {"ru": "Королевский гамбит", "en": "King's Gambit"},
+    "eco": "C30",
+    "moves": ["e4", "e5", "f4"],
+    "description": {
+      "ru": "Романтическое начало: белые жертвуют пешку ради быстрого развития и открытой линии f.",
+      "en": "A romantic opening: White sacrifices a pawn for rapid development and the open f-file."
+    },
+    "ideas": {
+      "ru": ["Открыть линию f для атаки на короля", "Захватить центр пешкой d4", "Развивать коней к f3 и c3"],
+      "en": ["Open the f-file for a kingside attack", "Occupy the centre with d4", "Develop knights to f3 and c3"]
+    },
+    "traps": {
+      "ru": "Принятый гамбит 2...exf4 требует точной игры: промедление с ...d5 или ...g5 даёт белым мощную атаку.",
+      "en": "The accepted gambit 2...exf4 demands accuracy: delaying ...d5 or ...g5 gives White a powerful attack."
+    }
+  },
+  {
+    "id": "vienna-game",
+    "name": {"ru": "Венская партия", "en": "Vienna Game"},
+    "eco": "C25",
+    "moves": ["e4", "e5", "Nc3"],
+    "description": {
+      "ru": "Гибкое начало, где белые развивают коня на c3 и сохраняют возможность сыграть f4 или Bc4.",
+      "en": "A flexible opening where White develops the knight to c3 and keeps both f4 and Bc4 available."
+    },
+    "ideas": {
+      "ru": ["Подготовить f4 и атаку на королевском фланге", "Развить слона на c4 или b5", "Быстро рокироваться"],
+      "en": ["Prepare f4 and a kingside attack", "Develop the bishop to c4 or b5", "Castle quickly"]
+    },
+    "traps": {
+      "ru": "После 1.e4 e5 2.Nc3 Nf6 3.f4 exf4 4.e5? Qe7! пешка e5 может стать слабой; точность важнее скорости.",
+      "en": "After 1.e4 e5 2.Nc3 Nf6 3.f4 exf4 4.e5? Qe7! the e5 pawn may become weak; accuracy matters more than speed."
+    }
+  },
+  {
+    "id": "queens-gambit-declined",
+    "name": {"ru": "Отказанный ферзевый гамбит", "en": "Queen's Gambit Declined"},
+    "eco": "D30",
+    "moves": ["d4", "d5", "c4", "e6"],
+    "description": {
+      "ru": "Классическая защита: чёрные не берут пешку c4 и строят прочную позицию с пешкой e6.",
+      "en": "A classical defence: Black declines c4 and builds a solid position with the e6 pawn."
+    },
+    "ideas": {
+      "ru": ["Поддержать центр d5 пешкой e6", "Развить слона c8 после ...b6 или ...c5", "Бороться за освобождающие ходы ...c5 и ...e5"],
+      "en": ["Support d5 with e6", "Develop the c8 bishop after ...b6 or ...c5", "Fight for freeing ...c5 and ...e5 breaks"]
+    },
+    "traps": {
+      "ru": "Слон c8 может остаться пассивным: не забывайте о плане ...b6 и ...Bb7 или ...c5.",
+      "en": "The c8 bishop can become passive: remember the ...b6 and ...Bb7 or ...c5 plan."
+    }
+  },
+  {
+    "id": "queens-gambit-accepted",
+    "name": {"ru": "Принятый ферзевый гамбит", "en": "Queen's Gambit Accepted"},
+    "eco": "D20",
+    "moves": ["d4", "d5", "c4", "dxc4"],
+    "description": {
+      "ru": "Чёрные принимают жертву пешки c4, чтобы отвлечь белых от центра и быстро развиться.",
+      "en": "Black accepts the c4 pawn to distract White from the centre and develop quickly."
+    },
+    "ideas": {
+      "ru": ["Не удерживать пешку c4 любой ценой", "Развивать фигуры и подорвать центр ходом ...c5", "Не дать белым построить идеальный центр"],
+      "en": ["Do not cling to the c4 pawn at all costs", "Develop pieces and hit the centre with ...c5", "Prevent White's ideal centre"]
+    },
+    "traps": {
+      "ru": "Попытка удержать пешку 3...b5? 4.a4 c6 5.axb5 создаёт слабости на ферзевом фланге.",
+      "en": "Trying to hold the pawn with 3...b5? 4.a4 c6 5.axb5 creates queenside weaknesses."
+    }
+  },
+  {
+    "id": "slav-defense",
+    "name": {"ru": "Славянская защита", "en": "Slav Defense"},
+    "eco": "D10",
+    "moves": ["d4", "d5", "c4", "c6"],
+    "description": {
+      "ru": "Прочная защита ферзевого гамбита: чёрные поддерживают d5 пешкой c6, сохраняя диагональ слона c8.",
+      "en": "A solid Queen's Gambit defence: Black supports d5 with c6 while keeping the c8 bishop diagonal open."
+    },
+    "ideas": {
+      "ru": ["Поддержать центр пешкой c6", "Развить слона на f5 или g4 до ...e6", "Подорвать центр белых ходом ...c5"],
+      "en": ["Support the centre with c6", "Develop the bishop to f5 or g4 before ...e6", "Challenge with ...c5"]
+    },
+    "traps": {
+      "ru": "Взятие 3...dxc4 позволяет белым вернуть пешку с темпом; ...c6 обычно надёжнее.",
+      "en": "Taking 3...dxc4 lets White regain the pawn with tempo; ...c6 is usually more reliable."
+    }
+  },
+  {
+    "id": "london-system",
+    "name": {"ru": "Лондонская система", "en": "London System"},
+    "eco": "D02",
+    "moves": ["d4", "d5", "Nf3", "Nf6", "Bf4"],
+    "description": {
+      "ru": "Удобная система для белых: слон выводится на f4 до хода ...e6 и создаёт простой план развития.",
+      "en": "A convenient White system: the bishop goes to f4 before ...e6 and gives an easy development plan."
+    },
+    "ideas": {
+      "ru": ["Развить слона до пешечной цепи", "Поставить пешки на c3 и e3", "Подготовить давление на слабые тёмные поля"],
+      "en": ["Develop the bishop outside the pawn chain", "Set up pawns on c3 and e3", "Build pressure on dark squares"]
+    },
+    "traps": {
+      "ru": "Схема не ставит проблем сопернику сама по себе: если играть только шаблонно, чёрные уравняют игру.",
+      "en": "The setup does not challenge the opponent by itself: purely automatic play lets Black equalise."
+    }
+  },
+  {
+    "id": "kings-indian-defense",
+    "name": {"ru": "Староиндийская защита", "en": "King's Indian Defense"},
+    "eco": "E60",
+    "moves": ["d4", "Nf6", "c4", "g6", "Nc3", "Bg7"],
+    "description": {
+      "ru": "Гипермодернистская защита: чёрные фианкеттируют слона и готовят удар по центру ...e5 или ...c5.",
+      "en": "A hypermodern defence: Black fianchettoes the bishop and prepares the central strike ...e5 or ...c5."
+    },
+    "ideas": {
+      "ru": ["Оказать давление на d4 слоном g7", "Подготовить ...e5 и игру на королевском фланге", "Рокироваться в короткую сторону"],
+      "en": ["Pressure d4 with the g7 bishop", "Prepare ...e5 and kingside play", "Castle kingside"]
+    },
+    "traps": {
+      "ru": "Если белые играют e4, нельзя медлить с ...e5: иначе они захватят центр и получат пространство.",
+      "en": "If White plays e4, Black must not delay ...e5 or White takes over the centre."
+    }
+  },
+  {
+    "id": "nimzo-indian-defense",
+    "name": {"ru": "Защита Нимцовича", "en": "Nimzo-Indian Defense"},
+    "eco": "E20",
+    "moves": ["d4", "Nf6", "c4", "e6", "Nc3", "Bb4"],
+    "description": {
+      "ru": "Борьба за пункт e4 и контроль над конём c3: чёрные связывают коня и препятствуют ...e4.",
+      "en": "Fight for e4 and control the c3 knight: Black pins the knight and prevents e4."
+    },
+    "ideas": {
+      "ru": ["Связать коня c3 и бороться за e4", "Сыграть ...d5 или ...c5 в подходящий момент", "Сохранить пару слонов в благоприятной редакции"],
+      "en": ["Pin the c3 knight and fight for e4", "Play ...d5 or ...c5 at the right moment", "Keep the bishop pair when favourable"]
+    },
+    "traps": {
+      "ru": "Не меняйте слонов слишком рано: преимущество пары слонов особенно важно в открытых позициях.",
+      "en": "Do not trade bishops too early: the bishop pair matters greatly in open positions."
+    }
+  },
+  {
+    "id": "queens-indian-defense",
+    "name": {"ru": "Новоиндийская защита", "en": "Queen's Indian Defense"},
+    "eco": "E12",
+    "moves": ["d4", "Nf6", "c4", "e6", "Nf3", "b6"],
+    "description": {
+      "ru": "Гибкая защита с фианкетто слона b7: чёрные контролируют центральные поля и сохраняют прочность.",
+      "en": "A flexible defence with the b7 fianchetto: Black controls central squares while remaining solid."
+    },
+    "ideas": {
+      "ru": ["Развить слона на b7 и давить на e4", "Подготовить ...Bb4 и ...d5", "Не допустить захвата центра белыми"],
+      "en": ["Fianchetto the bishop to b7 to hit e4", "Prepare ...Bb4 and ...d5", "Prevent White's central expansion"]
+    },
+    "traps": {
+      "ru": "Пешка d4 может стать целью: следите за давлением на неё и вовремя делайте ...d5 или ...c5.",
+      "en": "The d4 pawn can become a target: watch the pressure and time ...d5 or ...c5."
+    }
+  },
+  {
+    "id": "catalan-opening",
+    "name": {"ru": "Каталонское начало", "en": "Catalan Opening"},
+    "eco": "E00",
+    "moves": ["d4", "Nf6", "c4", "e6", "g3"],
+    "description": {
+      "ru": "Белые фианкеттируют слона на g2 и оказывают долгое давление по большой диагонали.",
+      "en": "White fianchettoes the bishop on g2 for long-term pressure along the long diagonal."
+    },
+    "ideas": {
+      "ru": ["Давить слоном g2 на ферзевый фланг", "Захватить центр пешками d4 и e4", "Играть на техническое преимущество"],
+      "en": ["Pressure the queenside with the g2 bishop", "Claim the centre with d4 and e4", "Play for a technical advantage"]
+    },
+    "traps": {
+      "ru": "Если белые слишком рано меняют пешку c4, слон g2 может остаться без мишени — сохраняйте напряжение.",
+      "en": "If White trades the c4 pawn too early, the g2 bishop may lack targets — keep the tension."
+    }
+  },
+  {
+    "id": "english-opening",
+    "name": {"ru": "Английское начало", "en": "English Opening"},
+    "eco": "A10",
+    "moves": ["c4", "e5", "Nc3", "Nf6", "g3"],
+    "description": {
+      "ru": "Фланговое начало: белые борются за d5 пешкой c4 и гибко переходят к разным структурам.",
+      "en": "A flank opening: White fights for d5 with the c4 pawn and transposes flexibly."
+    },
+    "ideas": {
+      "ru": ["Контролировать поле d5", "Фианкеттировать слона и развить фигуры", "Играть на пространство и длительную инициативу"],
+      "en": ["Control d5", "Fianchetto the bishop and develop pieces", "Play for space and long-term initiative"]
+    },
+    "traps": {
+      "ru": "Осторожно с ранним продвижением пешек на королевском фланге: можно ослабить свой король до рокировки.",
+      "en": "Be careful with early kingside pawn advances: you can weaken your king before castling."
+    }
+  },
+  {
+    "id": "reti-opening",
+    "name": {"ru": "Дебют Рети", "en": "Réti Opening"},
+    "eco": "A04",
+    "moves": ["Nf3", "d5", "c4"],
+    "description": {
+      "ru": "Гипермодернистское начало: белые атакуют центр с фланга, не занимая его пешками сразу.",
+      "en": "A hypermodern opening: White attacks the centre from the flank without occupying it immediately."
+    },
+    "ideas": {
+      "ru": ["Подорвать пешку d5 ходом c4", "Развить слона на g2", "Не спешить с d4 и сохранить гибкость"],
+      "en": ["Undermine d5 with c4", "Fianchetto the bishop on g2", "Delay d4 to keep flexibility"]
+    },
+    "traps": {
+      "ru": "Если чёрные играют ...dxc4, белые могут вернуть пешку и получить удобную позицию; не теряйте темпы.",
+      "en": "If Black plays ...dxc4, White can regain the pawn for a comfortable position; avoid losing tempi."
+    }
+  },
+  {
+    "id": "grunfeld-defense",
+    "name": {"ru": "Защита Грюнфельда", "en": "Grünfeld Defense"},
+    "eco": "D80",
+    "moves": ["d4", "Nf6", "c4", "g6", "Nc3", "d5"],
+    "description": {
+      "ru": "Чёрные бьют по центру ходом ...d5 и предлагают белым построить большой центр, чтобы затем атаковать его.",
+      "en": "Black strikes the centre with ...d5 and invites White to build a big centre only to attack it."
+    },
+    "ideas": {
+      "ru": ["Атаковать центр d4–c4 фигурами и пешками", "Использовать давление слона g7", "Не бояться уступить пространство ради контригры"],
+      "en": ["Attack the d4–c4 centre with pieces and pawns", "Use the g7 bishop's pressure", "Trade space for active counterplay"]
+    },
+    "traps": {
+      "ru": "После 4.cxd5 Nxd5 5.e4 белые получают сильный центр; чёрным нужна точная расстановка с ...Nxc3 и ...Bg7.",
+      "en": "After 4.cxd5 Nxd5 5.e4 White gets a strong centre; Black needs accurate play with ...Nxc3 and ...Bg7."
+    }
+  }
+]
