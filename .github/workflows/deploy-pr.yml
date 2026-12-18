@@ -25,7 +25,6 @@ jobs:
     environment: preview
     env:
       DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
       DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
       DEPLOY_PATH: ${{ secrets.DEPLOY_PATH || '/opt/chess' }}
       CHESS_PORT: ${{ secrets.CHESS_PORT || '8000' }}
@@ -37,66 +36,44 @@ jobs:
 
       - name: Validate required secrets
         env:
-          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_SSH_PASSWORD: ${{ secrets.DEPLOY_SSH_PASSWORD }}
         run: |
           set -euo pipefail
           : "${DEPLOY_HOST:?Secret DEPLOY_HOST is required}"
-          : "${DEPLOY_USER:?Secret DEPLOY_USER is required}"
-          : "${DEPLOY_SSH_KEY:?Secret DEPLOY_SSH_KEY is required}"
+          : "${DEPLOY_SSH_PASSWORD:?Secret DEPLOY_SSH_PASSWORD is required}"
+
+      - name: Install sshpass
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq sshpass
 
       - name: Configure SSH
         env:
-          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_SSH_PASSWORD: ${{ secrets.DEPLOY_SSH_PASSWORD }}
         run: |
           set -euo pipefail
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-          key_file="$HOME/.ssh/deploy_key"
-          printf '%s\r\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$key_file"
-          chmod 600 "$key_file"
-
-          key_err=$(mktemp)
-          if ! ssh-keygen -y -P '' -f "$key_file" >/dev/null 2>"$key_err"; then
-            echo "DEPLOY_SSH_KEY cannot be used as a private SSH key:" >&2
-            cat "$key_err" >&2 || true
-            rm -f "$key_err"
-            echo "Key diagnostics: lines=$(wc -l < "$key_file"), bytes=$(wc -c < "$key_file"), first token=$(awk 'NR==1 {print $1}' "$key_file" | cut -c1-40)" >&2
-            echo "Expected an unencrypted OpenSSH/PEM private key (not a public key, not a .ppk file)." >&2
+          export SSHPASS="$DEPLOY_SSH_PASSWORD"
+          if ! timeout 30 sshpass -e ssh -p "$DEPLOY_PORT" \
+            -o StrictHostKeyChecking=accept-new \
+            -o PreferredAuthentications=password,keyboard-interactive \
+            -o PubkeyAuthentication=no \
+            -o ConnectTimeout=15 -o NumberOfPasswordPrompts=1 \
+            "root@$DEPLOY_HOST" "mkdir -p '$DEPLOY_PATH' && echo 'SSH connection OK'"; then
+            echo "SSH password login as root failed. Check DEPLOY_SSH_PASSWORD, sshd settings (PermitRootLogin yes, PasswordAuthentication yes) and firewall." >&2
             exit 1
           fi
-          rm -f "$key_err"
-
-          if ! timeout 15 bash -c "exec 3<>/dev/tcp/$DEPLOY_HOST/$DEPLOY_PORT"; then
-            echo "TCP connection to DEPLOY_HOST on port $DEPLOY_PORT failed from the GitHub runner" >&2
-            exit 1
-          fi
-
-          scan_err=$(mktemp)
-          keys=""
-          for attempt in 1 2 3; do
-            keys=$(ssh-keyscan -T 10 -p "$DEPLOY_PORT" -H "$DEPLOY_HOST" 2>"$scan_err" || true)
-            if [ -n "$keys" ]; then
-              break
-            fi
-            echo "ssh-keyscan attempt $attempt failed:" >&2
-            cat "$scan_err" >&2 || true
-            sleep 3
-          done
-          rm -f "$scan_err"
-          if [ -z "$keys" ]; then
-            echo "Could not obtain the SSH host key. Check DEPLOY_HOST, DEPLOY_PORT and sshd availability." >&2
-            exit 1
-          fi
-          printf '%s\n' "$keys" >> ~/.ssh/known_hosts
-
-          ssh -o BatchMode=yes -o ConnectTimeout=15 -p "$DEPLOY_PORT" -i ~/.ssh/deploy_key \
-            "$DEPLOY_USER@$DEPLOY_HOST" "mkdir -p '$DEPLOY_PATH'"
 
       - name: Upload source to server
+        env:
+          DEPLOY_SSH_PASSWORD: ${{ secrets.DEPLOY_SSH_PASSWORD }}
         run: |
           set -euo pipefail
+          export SSHPASS="$DEPLOY_SSH_PASSWORD"
           rsync -az --delete \
-            -e "ssh -p $DEPLOY_PORT -i ~/.ssh/deploy_key -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes" \
+            -e "sshpass -e ssh -p $DEPLOY_PORT -o StrictHostKeyChecking=accept-new -o PreferredAuthentications=password,keyboard-interactive -o PubkeyAuthentication=no -o ConnectTimeout=15" \
             --exclude '.git' \
             --exclude '.github' \
             --exclude 'venv' \
@@ -108,13 +85,20 @@ jobs:
             --exclude '.tmp_pw' \
             --exclude '.pytest_cache' \
             --exclude '__pycache__' \
-            ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
+            ./ "root@$DEPLOY_HOST:$DEPLOY_PATH/"
 
       - name: Deploy on server
+        env:
+          DEPLOY_SSH_PASSWORD: ${{ secrets.DEPLOY_SSH_PASSWORD }}
         run: |
           set -euo pipefail
-          ssh -p "$DEPLOY_PORT" -i ~/.ssh/deploy_key -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes \
-            "$DEPLOY_USER@$DEPLOY_HOST" \
+          export SSHPASS="$DEPLOY_SSH_PASSWORD"
+          sshpass -e ssh -p "$DEPLOY_PORT" \
+            -o StrictHostKeyChecking=accept-new \
+            -o PreferredAuthentications=password,keyboard-interactive \
+            -o PubkeyAuthentication=no \
+            -o ConnectTimeout=15 \
+            "root@$DEPLOY_HOST" \
             "DEPLOY_PATH='$DEPLOY_PATH' CHESS_PORT='$CHESS_PORT' CHESS_BIND='$CHESS_BIND' bash -s" <<'REMOTE'
           set -euo pipefail
           cd "$DEPLOY_PATH"
