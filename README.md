@@ -251,7 +251,7 @@ requirements-server.txt зависимости только для runtime в к
 
 ### Требования к серверу
 
-- Linux-сервер с Docker Engine и Docker Compose v2, `rsync`, `curl`, SSH-доступом под `root` по паролю (в `sshd_config`: `PermitRootLogin yes`, `PasswordAuthentication yes`).
+- Linux-сервер с Docker Engine и Docker Compose v2, `rsync` (если его нет, пайплайн установит его через `apt-get`/`dnf`/`yum`/`apk`), `curl`, SSH-доступом под `root` по паролю (в `sshd_config`: `PermitRootLogin yes`, `PasswordAuthentication yes`).
 - Каталог деплоя (по умолчанию `/opt/chess`) должен существовать и быть доступен на запись `root`; данные и `.env` на сервере не перезаписываются при синхронизации.
 - Если приложение должно быть доступно снаружи, настройте `CHESS_BIND=0.0.0.0` и проброс порта/обратный прокси.
 
@@ -274,6 +274,8 @@ requirements-server.txt зависимости только для runtime в к
 | `CHESS_BIND` | `127.0.0.1` | Адрес привязки порта (`0.0.0.0` — для доступа извне) |
 
 Секреты можно добавить как на уровне репозитория, так и в окружение `preview`. Деплой выполняется от имени `root`, поэтому на сервере должен быть разрешён вход `root` по паролю.
+
+Если шаг `Configure SSH` сообщает `no SSH banner received`, значит порт отвечает на TCP, но сервер не присылает SSH-баннер: это проблема на стороне сервера/провайдера (VPS остановлен или заморожен, блокировка firewall/DDoS-защитой), а не пароля.
 
 ## Ограничения
 
